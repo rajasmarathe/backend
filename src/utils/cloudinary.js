@@ -11,11 +11,12 @@ import fs from "fs"
     const uploadOnCloudinary = async (localFilePath) => {
         try {
             if (!localFilePath) return null
-            cloudinary.uploader.upload
+           const response = await  cloudinary.uploader.upload
             (localFilePath,{
                 resource_type: "auto"
             })
-            console.log("file is uploaded on cloudinary",response.url);
+            // console.log("file is uploaded on cloudinary",response.url);
+            fs.unlinkSync(localFilePath)
             return response;
         }catch (error) {
             fs.unlinkSync(localFilePath)
